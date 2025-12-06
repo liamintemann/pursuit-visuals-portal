@@ -133,5 +133,21 @@
       "dropbox_status": "pending",
       "feedback_rounds": 0
     }
+  ],
+  "files": [
+    {
+      "id": "1",
+      "name": "Raw Footage - Jan",
+      "type": "folder",
+      "items": 12,
+      "date": "2025-01-10"
+    },
+    {
+      "id": "2",
+      "name": "Brand Assets 2025.zip",
+      "type": "file",
+      "size": "2.4 GB"
+    }
   ]
 }
+```

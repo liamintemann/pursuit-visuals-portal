@@ -74,6 +74,15 @@ export interface Meeting {
     strategy_request_text?: string; // New field for client requests
 }
 
+export interface FileItem {
+    id: string;
+    name: string;
+    type: 'file' | 'folder';
+    size?: string;
+    items?: number;
+    date: string;
+}
+
 export interface AppData {
     client: Client;
     monthPlan: MonthPlan;
@@ -81,18 +90,46 @@ export interface AppData {
     videos: VideoItem[];
     analytics: Analytics;
     pricing: Pricing;
+    files: FileItem[];
 }
 
+// In-memory cache to prevent EROFS crashes and allow temporary persistence on Vercel
+let CACHE: AppData | null = null;
+
 export function getData(): AppData {
+    if (CACHE) return CACHE;
+
     if (!fs.existsSync(DATA_FILE)) {
+        // Fallback for Vercel if file completely missing, though it should be there as asset
         throw new Error('Data file not found');
     }
-    const fileContent = fs.readFileSync(DATA_FILE, 'utf-8');
-    return JSON.parse(fileContent) as AppData;
+    try {
+        const fileContent = fs.readFileSync(DATA_FILE, 'utf-8');
+        CACHE = JSON.parse(fileContent) as AppData;
+        // Ensure files exists
+        if (!CACHE.files) CACHE.files = [];
+        return CACHE;
+    } catch (error) {
+        console.error("Error reading data:", error);
+        throw error;
+    }
 }
 
 export function saveData(data: AppData): void {
-    fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf-8');
+    // 1. Update In-Memory Cache (Always succeeds)
+    CACHE = data;
+
+    // 2. Try persisting to disk (Will fail on Vercel, succeed on Local)
+    try {
+        fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2), 'utf-8');
+    } catch (error: any) {
+        // Ignore EROFS (Read-only file system)
+        if (error.code === 'EROFS' || error.syscall === 'open') {
+            console.warn("Read-only file system detected. Data saved to memory only.");
+        } else {
+            console.error("Error saving data:", error);
+        }
+    }
 }
 
 export function updateVideo(video: VideoItem): void {
@@ -121,5 +158,18 @@ export function updateClient(client: Client): void {
 export function updatePricing(pricing: Pricing): void {
     const data = getData();
     data.pricing = pricing;
+    saveData(data);
+}
+
+// File Actions
+export function addFile(file: FileItem): void {
+    const data = getData();
+    data.files.push(file);
+    saveData(data);
+}
+
+export function deleteFile(fileId: string): void {
+    const data = getData();
+    data.files = data.files.filter(f => f.id !== fileId);
     saveData(data);
 }
