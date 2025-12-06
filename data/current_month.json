@@ -1,0 +1,137 @@
+{
+  "client": {
+    "id": "client-1",
+    "name": "Anne Content",
+    "instagram_handle": "@anne.content",
+    "tiktok_handle": "@anne.visuals",
+    "notes": "Focus on high-level strategy."
+  },
+  "monthPlan": {
+    "id": "2025-01",
+    "label": "January 2025",
+    "theme": "Foundations of your story",
+    "start_date": "2025-01-01",
+    "end_date": "2025-01-31",
+    "client_id": "client-1",
+    "notes": "Focus on origin story and credibility this month.",
+    "meeting_id": "meeting-1"
+  },
+  "meeting": {
+    "id": "meeting-1",
+    "month_plan_id": "2025-01",
+    "title": "January Planning & Retro",
+    "date_time": "2025-01-05T10:00:00",
+    "location": "Zoom",
+    "agenda": "Review December, define January themes, pick 4 videos.",
+    "summary": "We decided to focus on origin story, one BTS, one authority clip, one soft offer.",
+    "action_items": "Liam to draft 4 video ideas; client to send location preferences."
+  },
+  "analytics": {
+    "views_total": 45200,
+    "engagement_rate": "8.5%",
+    "top_video_id": "video-3",
+    "recommendations": "The 'Tips' format is working well. Let's do 2x educational videos next month."
+  },
+  "pricing": {
+    "retainer_base": 1200,
+    "included_videos": 4,
+    "extra_video_rate": 350,
+    "subscription_status": "inactive"
+  },
+  "videos": [
+    {
+      "id": "video-1",
+      "month_plan_id": "2025-01",
+      "title": "Why I Started What I Do",
+      "objective": "build authority",
+      "platforms": [
+        "Instagram",
+        "TikTok"
+      ],
+      "description": "Short talking-head explaining why you started your work, with lifestyle B-roll layered in.",
+      "shot_ideas": "Sit-down A-roll + walking through your environment.",
+      "status": "Planning",
+      "shoot_date": "2025-01-10",
+      "edit_deadline": "2025-01-14",
+      "publish_target_date": "2025-01-16",
+      "draft_link": "",
+      "final_link": "",
+      "client_comments": "",
+      "creator_notes": "Test two different hooks in the first 3 seconds.",
+      "is_extra": false,
+      "price": 0,
+      "dropbox_status": "pending",
+      "feedback_rounds": 0
+    },
+    {
+      "id": "video-2",
+      "month_plan_id": "2025-01",
+      "title": "Behind the Scenes: Editing",
+      "objective": "show process",
+      "platforms": [
+        "Instagram"
+      ],
+      "description": "Timelapse of an editing session with voiceover about valid process.",
+      "shot_ideas": "Over the shoulder shots, screen recording.",
+      "status": "In Edit",
+      "shoot_date": "2025-01-12",
+      "edit_deadline": "2025-01-18",
+      "publish_target_date": "2025-01-20",
+      "draft_link": "https://example.com/draft",
+      "final_link": "",
+      "client_comments": "Can we speed up the intro?",
+      "creator_notes": "Needs better lighting next time.",
+      "is_extra": false,
+      "price": 0,
+      "dropbox_status": "pending",
+      "feedback_rounds": 1
+    },
+    {
+      "id": "video-3",
+      "month_plan_id": "2025-01",
+      "title": "3 Tips for Better Photos",
+      "objective": "educational",
+      "platforms": [
+        "TikTok"
+      ],
+      "description": "Quick fire tips for taking better photos with your phone.",
+      "shot_ideas": "Selfie style talking head, screen recording of camera app.",
+      "status": "Ready",
+      "shoot_date": "2025-01-15",
+      "edit_deadline": "2025-01-20",
+      "publish_target_date": "2025-01-24",
+      "draft_link": "https://example.com/draft2",
+      "final_link": "https://example.com/final2",
+      "client_comments": "Perfect!",
+      "creator_notes": "",
+      "is_extra": false,
+      "price": 0,
+      "dropbox_status": "pending",
+      "feedback_rounds": 0
+    },
+    {
+      "id": "video-4",
+      "month_plan_id": "2025-01",
+      "title": "Monthly Reflection",
+      "objective": "connection",
+      "platforms": [
+        "Instagram",
+        "TikTok"
+      ],
+      "description": "Reflecting on the wins and challenges of the month.",
+      "shot_ideas": "Cozy vibe, coffee in hand.",
+      "status": "Archived",
+      "shoot_date": "2025-01-28",
+      "edit_deadline": "2025-01-30",
+      "publish_target_date": "2025-01-31",
+      "draft_link": "",
+      "final_link": "",
+      "client_comments": "",
+      "creator_notes": "",
+      "is_extra": false,
+      "price": 0,
+      "dropbox_status": "pending",
+      "feedback_rounds": 0
+    }
+  ]
+}
