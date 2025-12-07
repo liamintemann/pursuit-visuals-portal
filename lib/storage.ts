@@ -6,6 +6,37 @@ const DATA_FILE = path.join(process.cwd(), 'data', 'current_month.json');
 
 export type VideoStatus = 'Planning' | 'Scheduled' | 'Filmed' | 'In Edit' | 'Ready' | 'Approved' | 'Posted' | 'Archived';
 
+export interface LifestyleMeta {
+    // Messaging & Strategy
+    messaging_angle?: string;
+    emotional_tone?: string;
+    brand_pillar?: string; // e.g. "Gratitude", "Expertise"
+    value_prop?: string; // e.g. "Authority", "Community"
+
+    // Series
+    series_name?: string;
+    series_episode?: number;
+    strategic_purpose?: string;
+
+    // Visuals & Production
+    broll_needs?: string;
+    primary_locations?: string[];
+    seasonal_context?: string;
+    color_grading?: string;
+    audio_style?: string; // "voiceover", "asmr", "music"
+
+    // Platform Specifics
+    aspect_ratio?: '9:16' | '16:9' | '1:1' | '4:5';
+    caption_draft?: string;
+    hashtags?: string[];
+    platform_variants?: Record<string, string>; // { "tiktok": "url/note", "ig": "url/note" }
+
+    // Conversion
+    hook_ideas?: string[];
+    cta_text?: string;
+    cta_strength?: 'soft' | 'medium' | 'strong';
+}
+
 export interface VideoItem {
     id: string;
     month_plan_id: string;
@@ -22,6 +53,7 @@ export interface VideoItem {
     final_link?: string;
     client_comments?: string;
     creator_notes?: string;
+    lifestyle?: LifestyleMeta; // v8 Extension
     // v2 fields
     is_extra?: boolean;
     price?: number;

@@ -62,6 +62,17 @@ Fields:
 * `final_link`: string (URL, optional)
 * `client_comments`: string (optional)
 * `creator_notes`: string (optional)
+* `lifestyle`: object (optional)
+  * `messaging_angle`: string (e.g. "Lifestyle By Design")
+  * `emotional_tone`: string (e.g. "Grounded", "Excited")
+  * `brand_pillar`: string (e.g. "Gratitude")
+  * `series_name`: string (e.g. "Market Moments")
+  * `series_episode`: number
+  * `broll_needs`: string (e.g. "Drone shot of Main St")
+  * `aspect_ratio`: string (e.g. "9:16")
+  * `caption_draft`: string
+  * `cta_text`: string
+  * `cta_strength`: string (e.g. "soft", "medium", "strong")
 
 ### 4. Meeting
 

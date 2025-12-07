@@ -132,6 +132,22 @@
       "price": 0,
       "dropbox_status": "pending",
       "feedback_rounds": 0
+    },
+    {
+      "id": "video-1765079851630",
+      "month_plan_id": "2025-01",
+      "title": "Untitled Video",
+      "objective": "",
+      "platforms": [
+        "Instagram"
+      ],
+      "description": "",
+      "shot_ideas": "",
+      "status": "Archived",
+      "is_extra": false,
+      "price": 0,
+      "dropbox_status": "pending",
+      "feedback_rounds": 0
     }
   ],
   "files": [
