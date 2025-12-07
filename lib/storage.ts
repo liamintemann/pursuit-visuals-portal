@@ -81,6 +81,9 @@ export interface FileItem {
     size?: string;
     items?: number;
     date: string;
+    description?: string;
+    link?: string;
+    video_id?: string; // Optional assignment to a video slot
 }
 
 export interface AppData {

@@ -38,6 +38,10 @@ export default async function ApprovalsPage() {
                     status: 'Approved',
                     dropbox_status: 'uploaded'
                 });
+
+                // SMS Notification Mock
+                console.log(`[SMS MOCK] Sending to 9707087468: "Video '${video.title}' has been approved by the client and is ready for upload."`);
+
             } else {
                 // Handle error state? For v1 just don't update status so they can try again.
                 // console.error(result.error);
