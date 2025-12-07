@@ -1,8 +1,9 @@
 import { getData, addFile, deleteFile } from "@/lib/storage";
 import { getCurrentRole } from "@/lib/auth";
 import { Button, Card, Input, Label } from "@/components/ui/index";
-import { Folder, FileText, Upload, Plus, ExternalLink, HardDrive, Trash2, Link as LinkIcon } from "lucide-react";
+import { Folder, FileText, Upload, Plus, ExternalLink, HardDrive, Trash2, Link as LinkIcon, Pencil } from "lucide-react";
 import { revalidatePath } from "next/cache";
+import Link from "next/link";
 
 export const dynamic = 'force-dynamic';
 
@@ -150,15 +151,22 @@ export default async function FilesPage() {
                         <Card key={file.id} className="p-4 hover:shadow-md transition-shadow group relative flex flex-col justify-between h-full">
                             <div>
                                 {isAdmin && (
-                                    <form action={handleDelete} className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10">
-                                        <input type="hidden" name="fileId" value={file.id} />
-                                        <Button size="icon" variant="destructive" className="h-6 w-6">
-                                            <Trash2 className="w-3 h-3" />
-                                        </Button>
-                                    </form>
+                                    <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity z-10 flex gap-1">
+                                        <Link href={`/files/edit/${file.id}`}>
+                                            <Button size="icon" variant="ghost" className="h-6 w-6 text-gray-400 hover:text-blue-600">
+                                                <Pencil className="w-3 h-3" />
+                                            </Button>
+                                        </Link>
+                                        <form action={handleDelete}>
+                                            <input type="hidden" name="fileId" value={file.id} />
+                                            <Button size="icon" variant="destructive" className="h-6 w-6 opacity-80 hover:opacity-100">
+                                                <Trash2 className="w-3 h-3" />
+                                            </Button>
+                                        </form>
+                                    </div>
                                 )}
 
-                                <div className="flex items-start justify-between mb-4">
+                                <div className="flex items-start justify-between mb-4 mt-6">
                                     <div className={`p-3 rounded-lg ${file.type === 'folder' ? 'bg-blue-50 text-blue-600' : 'bg-gray-100 text-gray-600'}`}>
                                         {file.type === 'folder' ? <Folder className="w-6 h-6" /> : <FileText className="w-6 h-6" />}
                                     </div>

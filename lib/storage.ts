@@ -176,3 +176,12 @@ export function deleteFile(fileId: string): void {
     data.files = data.files.filter(f => f.id !== fileId);
     saveData(data);
 }
+
+export function updateFile(file: FileItem): void {
+    const data = getData();
+    const index = data.files.findIndex((f) => f.id === file.id);
+    if (index !== -1) {
+        data.files[index] = file;
+        saveData(data);
+    }
+}

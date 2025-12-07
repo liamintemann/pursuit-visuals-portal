@@ -136,11 +136,13 @@
   ],
   "files": [
     {
-      "id": "1765073635191",
-      "name": "New Upload (12/6/2025)",
+      "id": "1765079354919",
+      "name": "File test",
       "type": "file",
       "size": "N/A",
-      "date": "2025-12-07"
+      "date": "2025-12-07",
+      "link": "https://www.dropbox.com/scl/fi/xlxqgjoxjxajhsvbktqce/tdl-slc-teaser-w-text.mp4?rlkey=nuz387gf792mlo6dtwwzx5w6l&st=yq21f90d&dl=0",
+      "description": "Testing the functionality"
     }
   ]
 }
