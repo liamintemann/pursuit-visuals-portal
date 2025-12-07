@@ -17,11 +17,11 @@ const statusColors: Record<VideoStatus, string> = {
     "Planning": "bg-gray-100 text-gray-700",
     "Scheduled": "bg-blue-50 text-blue-700",
     "Filmed": "bg-purple-50 text-purple-700",
-    "In Edit": "bg-indigo-50 text-indigo-700",
-    "Ready": "bg-amber-50 text-amber-700", // Changed to amber for "Pending Review" feel
+    "Editing": "bg-indigo-50 text-indigo-700",
+    "Ready": "bg-blue-50 text-blue-700",
     "Approved": "bg-green-50 text-green-700",
-    "Posted": "bg-green-100 text-green-800",
-    "Archived": "bg-gray-100 text-gray-400 italic",
+    "Pending": "bg-amber-50 text-amber-700",
+    "Archived": "bg-gray-50 text-gray-500",
 };
 
 export function StatusBadge({ status }: { status: VideoStatus }) {

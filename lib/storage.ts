@@ -1,11 +1,9 @@
-
 import fs from 'fs';
 import path from 'path';
 
 const DATA_FILE = path.join(process.cwd(), 'data', 'current_month.json');
 
-export type VideoStatus = 'Planning' | 'Scheduled' | 'Filmed' | 'In Edit' | 'Ready' | 'Approved' | 'Posted' | 'Archived';
-
+export type VideoStatus = 'Planning' | 'Scheduled' | 'Filmed' | 'Editing' | 'Ready' | 'Approved' | 'Archived' | 'Pending';
 export interface LifestyleMeta {
     // Messaging & Strategy
     messaging_angle?: string;
@@ -175,6 +173,12 @@ export function updateVideo(video: VideoItem): void {
     } else {
         data.videos.push(video);
     }
+    saveData(data);
+}
+
+export function deleteVideo(videoId: string): void {
+    const data = getData();
+    data.videos = data.videos.filter(v => v.id !== videoId);
     saveData(data);
 }
 

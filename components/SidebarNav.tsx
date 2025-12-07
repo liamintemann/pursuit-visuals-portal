@@ -46,7 +46,6 @@ export function SidebarNav({ role, user }: SidebarNavProps) {
     ];
 
     const insightsGroup = [
-        { href: '/analytics', label: 'Analytics', icon: BarChart3 },
         { href: '/settings', label: 'Settings', icon: Settings },
     ];
 

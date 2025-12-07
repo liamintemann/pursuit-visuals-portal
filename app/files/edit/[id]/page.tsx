@@ -6,14 +6,15 @@ import { redirect, notFound } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import Link from "next/link";
 
-export default async function EditFilePage({ params }: { params: { id: string } }) {
+export default async function EditFilePage({ params }: { params: Promise<{ id: string }> }) {
     const role = await getCurrentRole();
     if (role !== 'admin') {
         redirect('/files');
     }
 
+    const { id } = await params;
     const { files, videos } = getData();
-    const file = files.find(f => f.id === params.id);
+    const file = files.find(f => f.id === id);
 
     if (!file) {
         notFound();
@@ -22,6 +23,7 @@ export default async function EditFilePage({ params }: { params: { id: string } 
     async function handleUpdate(formData: FormData) {
         'use server';
         const title = formData.get("title") as string;
+        const date = formData.get("date") as string;
         const link = formData.get("link") as string;
         const description = formData.get("description") as string;
         const videoId = formData.get("video_id") as string;
@@ -31,6 +33,7 @@ export default async function EditFilePage({ params }: { params: { id: string } 
         updateFile({
             ...file!, // maintain original ID, date, type
             name: title,
+            date: date || file!.date, // fallback to existing if empty (though required)
             link: link || undefined,
             description: description || undefined,
             video_id: videoId !== "none" ? videoId : undefined
@@ -61,6 +64,17 @@ export default async function EditFilePage({ params }: { params: { id: string } 
                         <Input
                             name="title"
                             defaultValue={file.name}
+                            required
+                            className="bg-white"
+                        />
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label>File Date</Label>
+                        <Input
+                            type="date"
+                            name="date"
+                            defaultValue={file.date}
                             required
                             className="bg-white"
                         />

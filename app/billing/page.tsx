@@ -11,14 +11,17 @@ export const dynamic = 'force-dynamic';
 export default async function BillingPage({
     searchParams,
 }: {
-    searchParams: { [key: string]: string | string[] | undefined };
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
     const { client, monthPlan, pricing, videos } = getData();
     const role = await getCurrentRole();
     const extraVideos = videos.filter(v => v.is_extra && v.status !== 'Archived');
 
+    // Await searchParams
+    const params = await searchParams;
+
     // Handle success return from Stripe
-    if (searchParams?.success === 'true' && pricing.subscription_status !== 'active') {
+    if (params?.success === 'true' && pricing.subscription_status !== 'active') {
         updatePricing({
             ...pricing,
             subscription_status: 'active'

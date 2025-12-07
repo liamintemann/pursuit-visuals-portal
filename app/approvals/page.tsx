@@ -1,6 +1,5 @@
 
 import { getData, updateVideo } from "@/lib/storage";
-import { uploadVideoToDropbox } from "@/lib/dropbox";
 import { getCurrentRole } from "@/lib/auth";
 import { Card, Button, StatusBadge } from "@/components/ui/index";
 import { revalidatePath } from "next/cache";
@@ -20,39 +19,42 @@ export default async function ApprovalsPage() {
     const pendingApproval = videos.filter(v => v.status === 'Ready');
     const approvedVideos = videos.filter(v => v.status === 'Approved');
 
+    async function requestRevisions(formData: FormData) {
+        'use server';
+        const videoId = formData.get('videoId') as string;
+        const video = videos.find(v => v.id === videoId);
+
+        if (video) {
+            updateVideo({
+                ...video,
+                status: 'Planning'
+            });
+            revalidatePath('/approvals');
+            revalidatePath('/plan');
+        }
+    }
     async function approveAndUpload(formData: FormData) {
         'use server';
         const videoId = formData.get('videoId') as string;
         const video = videos.find(v => v.id === videoId);
 
         if (video) {
-            // 1. Mark as Approved immediately (optimistic)
-            // In a real app we might show a spinner. Server Actions block until return, so the page will reload after upload is "done".
-            // Since our mock has a 2s delay, the user will feel the "processing".
+            updateVideo({
+                ...video,
+                status: 'Approved',
+                dropbox_status: 'uploaded'
+            });
 
-            const result = await uploadVideoToDropbox(video.title);
-
-            if (result.success) {
-                updateVideo({
-                    ...video,
-                    status: 'Approved',
-                    dropbox_status: 'uploaded'
-                });
-
-                // SMS Notification Mock
-                const smsBody = `
+            // SMS Notification Mock
+            const smsBody = `
 [SMS to 9707087468]
 From: Anne Portal
 Message: APPROVED: "${video.title}"
 Desc: ${video.description || 'No description'}
 Link: ${video.final_link || video.draft_link || 'No link attached'}
-                `.trim();
-                console.log(smsBody);
+            `.trim();
+            console.log(smsBody);
 
-            } else {
-                // Handle error state? For v1 just don't update status so they can try again.
-                // console.error(result.error);
-            }
             revalidatePath('/approvals');
             revalidatePath('/plan');
         }

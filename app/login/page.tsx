@@ -7,10 +7,11 @@ import { Lock } from "lucide-react";
 export default async function LoginPage({
     searchParams,
 }: {
-    searchParams: { [key: string]: string | string[] | undefined };
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }) {
-    // Check for error param
-    const isError = searchParams?.error === 'true';
+    // Await searchParams
+    const params = await searchParams;
+    const isError = params?.error === 'true';
 
     async function login(formData: FormData) {
         'use server';

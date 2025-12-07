@@ -1,19 +1,33 @@
 
 import Link from "next/link";
-import { format } from "date-fns";
-import { getDashboardData } from "@/lib/dashboard-data";
+import { format, parseISO, isAfter, closestTo } from "date-fns";
+import { getData } from "@/lib/storage";
 import { getCurrentRole } from "@/lib/auth";
 import { Card, StatusBadge, Button } from "@/components/ui/index";
 import { NotificationBanner } from "@/components/NotificationBanner";
 import { Calendar, ArrowRight, Video, Plus } from "lucide-react";
-import { parseISO } from "date-fns";
 
 export const dynamic = 'force-dynamic';
 
 export default async function Dashboard() {
-  const { monthPlan, videos, statusCounts, nextDate } = await getDashboardData();
+  const data = getData();
+  const { monthPlan, videos } = data;
   const role = await getCurrentRole();
   const isAdmin = role === 'admin';
+
+  // Calculate status counts
+  const statusCounts = videos.reduce((acc, video) => {
+    acc[video.status] = (acc[video.status] || 0) + 1;
+    return acc;
+  }, {} as Record<string, number>);
+
+  // Find next important date
+  const today = new Date();
+  const dates = videos.flatMap(v => [
+    v.shoot_date ? parseISO(v.shoot_date) : null,
+    v.publish_target_date ? parseISO(v.publish_target_date) : null
+  ]).filter((d): d is Date => d !== null && isAfter(d, today));
+  const nextDate = dates.length > 0 ? closestTo(today, dates) : null;
 
   // Role-based logic
   const pendingApprovals = videos.filter(v => v.status === 'Ready').length;
