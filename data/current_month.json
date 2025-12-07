@@ -33,10 +33,10 @@
     "recommendations": "The 'Tips' format is working well. Let's do 2x educational videos next month."
   },
   "pricing": {
-    "retainer_base": 1200,
+    "retainer_base": 2000,
     "included_videos": 4,
     "extra_video_rate": 350,
-    "subscription_status": "inactive"
+    "subscription_status": "active"
   },
   "videos": [
     {

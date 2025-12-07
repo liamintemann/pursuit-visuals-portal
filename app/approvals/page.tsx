@@ -40,7 +40,14 @@ export default async function ApprovalsPage() {
                 });
 
                 // SMS Notification Mock
-                console.log(`[SMS MOCK] Sending to 9707087468: "Video '${video.title}' has been approved by the client and is ready for upload."`);
+                const smsBody = `
+[SMS to 9707087468]
+From: Anne Portal
+Message: APPROVED: "${video.title}"
+Desc: ${video.description || 'No description'}
+Link: ${video.final_link || video.draft_link || 'No link attached'}
+                `.trim();
+                console.log(smsBody);
 
             } else {
                 // Handle error state? For v1 just don't update status so they can try again.
